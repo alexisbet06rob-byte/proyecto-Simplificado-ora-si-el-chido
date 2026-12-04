@@ -2,17 +2,17 @@
   "params": {
     "k": 3,
     "umbral": {
-      "temperatura_C": {
-        "min": 30,
-        "max": 50
-      },
-      "humedad_pct": {
-        "min": 20,
-        "max": 65
-      },
       "caudal_Lmin": {
-        "min": 4,
-        "max": 8
+        "min": 0.8,
+        "max": 1.6
+      },
+      "vibracion_g": {
+        "min": 0.01,
+        "max": 0.08
+      },
+      "temperatura_C": {
+        "min": 25,
+        "max": 36
       }
     },
     "mad": {
@@ -24,17 +24,17 @@
       "L": 4
     },
     "baseline": {
-      "temperatura_C": {
-        "mu": 39.99932333333327,
-        "sigma": 0.4423142035838518
-      },
-      "humedad_pct": {
-        "mu": 44.96782866666669,
-        "sigma": 1.039509618751333
-      },
       "caudal_Lmin": {
-        "mu": 6.000209333333332,
-        "sigma": 0.16207926858719282
+        "mu": 1.1999286666666638,
+        "sigma": 0.044235039701355304
+      },
+      "vibracion_g": {
+        "mu": 0.029872000000000013,
+        "sigma": 0.004178108071608345
+      },
+      "temperatura_C": {
+        "mu": 32.000294666666676,
+        "sigma": 0.21610846756059754
       }
     }
   },
@@ -45,118 +45,116 @@
       "FN": 5,
       "TN": 5,
       "latencias": [
-        106,
-        95,
-        88,
-        89,
-        99,
-        74,
-        72,
-        79,
-        80,
-        68
+        83,
+        67,
+        75,
+        82,
+        76,
+        39,
+        42,
+        42,
+        40,
+        42
       ],
       "porFalla": {
-        "sobrecalentamiento": {
-          "total": 5,
-          "detectadas": 0,
-          "latencias": [],
-          "latenciaMedia": null
-        },
-        "fuga": {
-          "total": 5,
-          "detectadas": 5,
-          "latencias": [
-            106,
-            95,
-            88,
-            89,
-            99
-          ],
-          "latenciaMedia": 95.4
-        },
         "obstruccion": {
           "total": 5,
           "detectadas": 5,
           "latencias": [
-            74,
-            72,
-            79,
-            80,
-            68
+            83,
+            67,
+            75,
+            82,
+            76
           ],
-          "latenciaMedia": 74.6
+          "latenciaMedia": 76.6
+        },
+        "sin_agua": {
+          "total": 5,
+          "detectadas": 5,
+          "latencias": [
+            39,
+            42,
+            42,
+            40,
+            42
+          ],
+          "latenciaMedia": 41
+        },
+        "desbalance": {
+          "total": 5,
+          "detectadas": 0,
+          "latencias": [],
+          "latenciaMedia": null
         }
       },
       "precision": 1,
       "recall": 0.6666666666666666,
       "f1": 0.8,
-      "latenciaMedia": 85
+      "latenciaMedia": 58.8
     },
     "mad": {
-      "TP": 15,
+      "TP": 14,
       "FP": 0,
-      "FN": 0,
+      "FN": 1,
       "TN": 5,
       "latencias": [
-        17,
-        19,
-        26,
-        18,
         22,
-        22,
-        17,
-        18,
+        32,
+        28,
+        42,
+        14,
+        16,
         15,
-        19,
-        22,
-        23,
-        25,
-        18,
-        20
+        11,
+        12,
+        14,
+        20,
+        48,
+        38,
+        17
       ],
       "porFalla": {
-        "sobrecalentamiento": {
-          "total": 5,
-          "detectadas": 5,
-          "latencias": [
-            17,
-            19,
-            26,
-            18,
-            22
-          ],
-          "latenciaMedia": 20.4
-        },
-        "fuga": {
-          "total": 5,
-          "detectadas": 5,
-          "latencias": [
-            22,
-            17,
-            18,
-            15,
-            19
-          ],
-          "latenciaMedia": 18.2
-        },
         "obstruccion": {
           "total": 5,
-          "detectadas": 5,
+          "detectadas": 4,
           "latencias": [
             22,
-            23,
-            25,
-            18,
-            20
+            32,
+            28,
+            42
           ],
-          "latenciaMedia": 21.6
+          "latenciaMedia": 31
+        },
+        "sin_agua": {
+          "total": 5,
+          "detectadas": 5,
+          "latencias": [
+            14,
+            16,
+            15,
+            11,
+            12
+          ],
+          "latenciaMedia": 13.6
+        },
+        "desbalance": {
+          "total": 5,
+          "detectadas": 5,
+          "latencias": [
+            14,
+            20,
+            48,
+            38,
+            17
+          ],
+          "latenciaMedia": 27.4
         }
       },
       "precision": 1,
-      "recall": 1,
-      "f1": 1,
-      "latenciaMedia": 20.066666666666666
+      "recall": 0.9333333333333333,
+      "f1": 0.9655172413793104,
+      "latenciaMedia": 23.5
     },
     "ewma": {
       "TP": 13,
@@ -164,60 +162,60 @@
       "FN": 0,
       "TN": 4,
       "latencias": [
+        17,
+        18,
+        20,
+        17,
+        13,
+        13,
+        15,
         12,
         12,
+        18,
         12,
-        13,
-        12,
-        13,
-        14,
-        13,
-        9,
-        13,
-        14,
-        13,
-        12
+        18,
+        18
       ],
       "porFalla": {
-        "sobrecalentamiento": {
-          "total": 5,
-          "detectadas": 4,
-          "latencias": [
-            12,
-            12,
-            12,
-            13
-          ],
-          "latenciaMedia": 12.25
-        },
-        "fuga": {
-          "total": 5,
-          "detectadas": 5,
-          "latencias": [
-            12,
-            13,
-            14,
-            13,
-            9
-          ],
-          "latenciaMedia": 12.2
-        },
         "obstruccion": {
           "total": 5,
           "detectadas": 4,
           "latencias": [
+            17,
+            18,
+            20,
+            17
+          ],
+          "latenciaMedia": 18
+        },
+        "sin_agua": {
+          "total": 5,
+          "detectadas": 5,
+          "latencias": [
             13,
-            14,
             13,
+            15,
+            12,
             12
           ],
           "latenciaMedia": 13
+        },
+        "desbalance": {
+          "total": 5,
+          "detectadas": 4,
+          "latencias": [
+            18,
+            12,
+            18,
+            18
+          ],
+          "latenciaMedia": 16.5
         }
       },
       "precision": 0.8125,
       "recall": 1,
       "f1": 0.896551724137931,
-      "latenciaMedia": 12.461538461538462
+      "latenciaMedia": 15.615384615384615
     }
   }
 }

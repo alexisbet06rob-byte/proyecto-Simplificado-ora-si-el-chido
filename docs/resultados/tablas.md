@@ -6,14 +6,14 @@ Parámetros: MAD ventana=120, zLim=3; EWMA λ=0.1, L=4. Elegidos con validación
 
 | Método | TP | FP (falsas alarmas) | FN | TN | Precisión | Recall | F1 | Latencia media (s) |
 |---|---|---|---|---|---|---|---|---|
-| umbral | 10 | 0 | 5 | 5 | 1.00 | 0.67 | 0.80 | 85.00 |
-| mad | 15 | 0 | 0 | 5 | 1.00 | 1.00 | 1.00 | 20.07 |
-| ewma | 13 | 3 | 0 | 4 | 0.81 | 1.00 | 0.90 | 12.46 |
+| umbral | 10 | 0 | 5 | 5 | 1.00 | 0.67 | 0.80 | 58.80 |
+| mad | 14 | 0 | 1 | 5 | 1.00 | 0.93 | 0.97 | 23.50 |
+| ewma | 13 | 3 | 0 | 4 | 0.81 | 1.00 | 0.90 | 15.62 |
 
 ## Por condición inducida (detectadas / ensayos · latencia media en s)
 
 | Condición | umbral | mad | ewma |
 |---|---|---|---|
-| sobrecalentamiento | 0/5 · — | 5/5 · 20.40 | 4/5 · 12.25 |
-| fuga | 5/5 · 95.40 | 5/5 · 18.20 | 5/5 · 12.20 |
-| obstruccion | 5/5 · 74.60 | 5/5 · 21.60 | 4/5 · 13.00 |
+| obstruccion | 5/5 · 76.60 | 4/5 · 31.00 | 4/5 · 18.00 |
+| sin_agua | 5/5 · 41.00 | 5/5 · 13.60 | 5/5 · 13.00 |
+| desbalance | 0/5 · — | 5/5 · 27.40 | 4/5 · 16.50 |

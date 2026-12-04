@@ -28,9 +28,9 @@ async function cargarHistorial() {
     const tr = document.createElement('tr');
     const alertas = Object.entries(m.resultados).filter(([, r]) => r.alerta).map(([d]) => d).join(', ') || '–';
     tr.append(celda('td', new Date(m.ts).toLocaleTimeString(), 'pr-3'),
-      celda('td', m.lecturas.temperatura_C.toFixed(1), 'pr-3'),
-      celda('td', m.lecturas.humedad_pct.toFixed(1), 'pr-3'),
       celda('td', m.lecturas.caudal_Lmin.toFixed(2), 'pr-3'),
+      celda('td', m.lecturas.vibracion_g.toFixed(3), 'pr-3'),
+      celda('td', m.lecturas.temperatura_C.toFixed(1), 'pr-3'),
       celda('td', alertas));
     return tr;
   }));

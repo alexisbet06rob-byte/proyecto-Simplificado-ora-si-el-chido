@@ -10,7 +10,7 @@ flowchart LR
 ```
 
 ## Flujo completo del dato
-1. **Adquisición:** cada segundo el ESP32 lee temperatura, humedad y caudal y arma un JSON.
+1. **Adquisición:** cada segundo el ESP32 lee caudal, vibración y temperatura y arma un JSON.
 2. **Transporte:** lo publica en `motor/{id}/telemetria` del broker Mosquitto, con usuario y contraseña.
 3. **Análisis:** el backend está suscrito. Valida el mensaje (si es inválido lo descarta y lo cuenta) y lo pasa por los tres detectores.
 4. **Almacenamiento:** guarda la medición en MongoDB con el resultado de cada algoritmo y la configuración usada; si un detector pasa a "alerta" guarda además un evento anómalo.
@@ -39,8 +39,8 @@ flowchart LR
   "deviceId": "bomba-01",
   "runId": "run-001",
   "ts": "2026-11-19T20:15:30.000Z",
-  "lecturas": { "temperatura_C": 40.2, "humedad_pct": 45.1, "caudal_Lmin": 6.02 },
-  "unidades": { "temperatura_C": "°C", "humedad_pct": "%HR", "caudal_Lmin": "L/min" }
+  "lecturas": { "caudal_Lmin": 1.21, "vibracion_g": 0.031, "temperatura_C": 32.1 },
+  "unidades": { "caudal_Lmin": "L/min", "vibracion_g": "g", "temperatura_C": "°C" }
 }
 ```
 Si el dato viene de un CSV grabado, el simulador agrega `"reproduccion": true` y la interfaz lo muestra como **REPRODUCCIÓN**.

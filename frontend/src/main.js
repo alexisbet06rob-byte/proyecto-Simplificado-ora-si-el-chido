@@ -3,7 +3,7 @@
 import './style.css';
 import './historial.js';
 
-const VARS = { temperatura_C: ['Temperatura', '°C'], humedad_pct: ['Humedad', '%HR'], caudal_Lmin: ['Caudal', 'L/min'] };
+const VARS = { caudal_Lmin: ['Caudal', 'L/min', 2], vibracion_g: ['Vibración', 'g', 3], temperatura_C: ['Temperatura', '°C', 1] };  // [nombre, unidad, decimales]
 const DETECTORES = { umbral: 'Umbrales fijos (referencia)', mad: 'MAD en ventana', ewma: 'EWMA' };
 const $ = (id) => document.getElementById(id);
 const serie = Object.fromEntries(Object.keys(VARS).map((v) => [v, []])); // últimos valores para la mini gráfica
@@ -35,7 +35,7 @@ function pintar(m) {
   $('modo').textContent = m.reproduccion ? 'REPRODUCCIÓN · datos grabados' : 'EN VIVO';
   $('modo').className = 'px-2 py-1 rounded font-bold ' + (m.reproduccion ? 'bg-amber-500 text-black' : 'bg-green-600');
   for (const v of Object.keys(VARS)) {
-    $('val-' + v).textContent = m.lecturas[v].toFixed(1);
+    $('val-' + v).textContent = m.lecturas[v].toFixed(VARS[v][2]);
     serie[v].push(m.lecturas[v]);
     if (serie[v].length > 60) serie[v].shift();
     $('spark-' + v).setAttribute('points', puntos(serie[v]));

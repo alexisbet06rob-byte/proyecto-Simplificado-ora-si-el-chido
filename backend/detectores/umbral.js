@@ -4,9 +4,9 @@
 
 // Límites mínimo/máximo aceptables para cada variable (supuestos de operación segura).
 export const LIMITES = {
-  temperatura_C: { min: 30, max: 50 },
-  humedad_pct: { min: 20, max: 65 },
-  caudal_Lmin: { min: 4, max: 8 },
+  caudal_Lmin: { min: 0.8, max: 1.6 },
+  vibracion_g: { min: 0.01, max: 0.08 },
+  temperatura_C: { min: 25, max: 36 },
 };
 
 export function crearUmbral(limites = LIMITES) {

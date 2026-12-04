@@ -4,21 +4,21 @@
 // Lo usan el simulador (para publicar por MQTT) y el script de evaluación (para los experimentos).
 
 // Variables medidas y sus unidades (las mismas que manda el microcontrolador).
-export const UNIDADES = { temperatura_C: '°C', humedad_pct: '%HR', caudal_Lmin: 'L/min' };
+export const UNIDADES = { caudal_Lmin: 'L/min', vibracion_g: 'g', temperatura_C: '°C' };
 
 // Comportamiento NORMAL: promedio (mu) y ruido típico (sd) de cada variable.
 const NORMAL = {
-  temperatura_C: { mu: 40, sd: 0.4 },
-  humedad_pct: { mu: 45, sd: 1.0 },
-  caudal_Lmin: { mu: 6, sd: 0.15 },
+  caudal_Lmin: { mu: 1.2, sd: 0.04 },   // agua que pasa por la manguera
+  vibracion_g: { mu: 0.03, sd: 0.004 }, // vibración de la bomba (desviación de la aceleración)
+  temperatura_C: { mu: 32, sd: 0.2 },   // temperatura del chip del MPU6050, pegado a la bomba
 };
 
 // Condiciones anómalas ENSAYADAS (inducidas a propósito, no son fallas reales).
 // Cada una cambia una o más variables de forma gradual hasta alcanzar "delta".
 export const FALLAS = {
-  sobrecalentamiento: { temperatura_C: +9 },
-  fuga: { humedad_pct: +20 },
-  obstruccion: { caudal_Lmin: -2.6, temperatura_C: +3 },
+  obstruccion: { caudal_Lmin: -0.5, temperatura_C: +1.0 },                       // se pellizca la manguera
+  sin_agua: { caudal_Lmin: -1.0, vibracion_g: +0.015, temperatura_C: +2.5 },      // la bomba gira sin agua
+  desbalance: { vibracion_g: +0.04, temperatura_C: +1.0 },                        // se pega un peso en la carcasa
 };
 const RAMPA = 90; // segundos que tarda la condición en llegar a su valor final
 

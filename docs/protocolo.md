@@ -1,7 +1,7 @@
 # Diseño experimental, instrumentación y protocolo de pruebas
 
 ## 1. Problema y pregunta de investigación
-Una bomba de agua pequeña puede empezar a funcionar mal (se calienta, se obstruye, hay una fuga) sin que nadie lo note.
+Una bomba de agua pequeña puede empezar a funcionar mal (se obstruye, gira sin agua o vibra de más) sin que nadie lo note.
 **Pregunta:** ¿qué método de detección —umbrales fijos, MAD en ventana móvil o EWMA— identifica mejor las condiciones
 anómalas ensayadas, con menos falsas alarmas y un tiempo de detección razonable?
 
@@ -16,24 +16,24 @@ y se detienen de inmediato si algo se ve inseguro (agua cerca de conexiones, cal
 ## 3. Variables medidas
 | Variable | Unidad | Sensor | Método | Qué información aporta |
 |---|---|---|---|---|
-| `temperatura_C` | °C | DHT22 junto a la bomba | Lectura digital | Calentamiento por esfuerzo o fricción |
-| `humedad_pct` | %HR | DHT22 junto a la bomba | Lectura digital | Fugas o salpicaduras cerca del motor |
-| `caudal_Lmin` | L/min | YF-S201 en la manguera | Conteo de pulsos: frecuencia (Hz) = 7.5 × caudal | Obstrucciones o falta de agua |
+| `caudal_Lmin` | L/min | Sensor de flujo tipo YF-S201 en la manguera | Conteo de pulsos: frecuencia (Hz) = 7.5 × caudal | Obstrucciones o falta de agua |
+| `vibracion_g` | g | Acelerómetro MPU6050 pegado a la carcasa | Desviación estándar de la magnitud de la aceleración en 0.5 s | Desbalance o desgaste mecánico |
+| `temperatura_C` | °C | Sensor de temperatura interno del MPU6050, pegado a la carcasa | T = lectura/340 + 36.53 | Calentamiento de la bomba (marcha en seco, esfuerzo) |
 
 - **Frecuencia de muestreo:** 1 Hz (una lectura por segundo).
-- **Calibración:** **ninguna realizada.** Los valores son lecturas de los sensores, no mediciones calibradas. Pendiente:
-  comparar el caudal con una probeta y un cronómetro.
-- **Limitaciones:** el DHT22 tiene precisión aproximada de ±0.5 °C y ±2–5 %HR y responde lento; mide el aire, no el agua ni el motor;
-  el YF-S201 pierde exactitud con caudales muy bajos.
-- Si el equipo cambia de sensores (por ejemplo, uno de humedad de suelo o de nivel de agua), se actualiza esta tabla.
+- **Calibración:** **ninguna realizada todavía.** Los valores son lecturas de los sensores, no mediciones calibradas. Pendiente:
+  comparar el caudal con una probeta y un cronómetro (1 L de agua y contar pulsos), y la temperatura con un termómetro.
+- **Limitaciones:** la temperatura es la del **chip** del MPU6050, no la del motor: es aproximada, se calienta un poco por sí sola y sirve para ver
+  cambios, no valores absolutos; el YF-S201 pierde exactitud con caudales muy bajos; la vibración depende de dónde y cómo se pega el acelerómetro.
+- Si el equipo cambia de sensores, se actualiza esta tabla.
 
 ## 4. Condiciones de operación
 | Condición | Efecto simulado | Cómo se induciría en el banco real (siempre supervisado, ≤ 30 s) |
 |---|---|---|
 | Normal | Valores estables con ruido | Bomba funcionando con depósito lleno |
-| `sobrecalentamiento` | Temperatura sube hasta +9 °C en 90 s | Calentar **el sensor** con aire tibio a distancia. **No** calentar ni forzar el motor |
-| `fuga` | Humedad sube hasta +20 %HR en 90 s | Acercar un trapo húmedo al sensor, lejos de conexiones eléctricas |
-| `obstruccion` | Caudal baja 2.6 L/min y temperatura sube 3 °C en 90 s | Pellizcar parcialmente la manguera unos segundos |
+| `obstruccion` | Caudal baja 0.5 L/min y la temperatura sube 1 °C en 90 s | Pellizcar parcialmente la manguera unos segundos |
+| `sin_agua` | Caudal baja 1.0 L/min, vibración sube 0.015 g y temperatura sube 2.5 °C en 90 s | Sacar la entrada de la bomba del agua pocos segundos (no más de 10 s) |
+| `desbalance` | Vibración sube 0.04 g y temperatura 1 °C en 90 s | Pegar con cinta una moneda a un lado de la carcasa de la bomba |
 
 **Tres cosas distintas que no se deben confundir:** una *anomalía observada* es lo que el detector marca; una *condición
 inducida* es la que el equipo provoca a propósito para el experimento; una *falla real* es un daño del equipo. Aquí solo
@@ -53,7 +53,7 @@ Los tres conjuntos usan semillas distintas, así que no se ajusta y evalúa con 
 Los datos simulados incluyen un pico aislado ocasional (probabilidad 0.4 % por lectura) para representar ruido real.
 
 ## 6. Detectores y parámetros
-- **Umbrales fijos (referencia):** límites puestos a mano (temperatura 30–50 °C, humedad 20–65 %HR, caudal 4–8 L/min). Son supuestos, no se ajustan con datos.
+- **Umbrales fijos (referencia):** límites puestos a mano (caudal 0.8–1.6 L/min, vibración 0.01–0.08 g, temperatura 25–36 °C). Son supuestos, no se ajustan con datos.
 - **MAD:** z-score robusto con mediana y MAD sobre una ventana móvil. Se probaron ventanas de 30, 60 y 120 s y límites z de 3, 3.5, 4 y 5.
 - **EWMA:** promedio con peso exponencial, banda ±L·σ·√(λ/(2−λ)) con σ de la línea base. Se probó λ de 0.1, 0.2 y 0.3 y L de 2.5 a 4.5.
 - **Persistencia:** todos los métodos exigen **k = 3** lecturas anómalas seguidas, para no alertar por un pico aislado y comparar con criterios equivalentes.

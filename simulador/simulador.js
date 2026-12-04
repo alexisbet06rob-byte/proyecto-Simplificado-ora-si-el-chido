@@ -1,8 +1,8 @@
 // simulador/simulador.js
 // Hace el papel del microcontrolador: publica telemetría por MQTT.
-//   Datos nuevos:        npm run simular -- --falla fuga --run demo-1
-//   Reproducir un CSV:   npm run simular -- --csv datos/prueba/fuga-221.csv   (plan B: se marca como REPRODUCCIÓN)
-// Opciones: --falla (sobrecalentamiento|fuga|obstruccion) --inicio 90 --n 240 --hz 1 --seed 7 --run ID --device bomba-01
+//   Datos nuevos:        npm run simular -- --falla sin_agua --run demo-1
+//   Reproducir un CSV:   npm run simular -- --csv datos/prueba/sin_agua-221.csv   (plan B: se marca como REPRODUCCIÓN)
+// Opciones: --falla (obstruccion|sin_agua|desbalance) --inicio 90 --n 240 --hz 1 --seed 7 --run ID --device bomba-01
 import { readFileSync } from 'node:fs';
 import mqtt from 'mqtt';
 import { generarCorrida, UNIDADES } from '../backend/senales.js';
